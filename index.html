@@ -115,9 +115,29 @@ document.getElementById("csvInput").addEventListener("change", function(e) {
   reader.readAsText(file);
 });
 
-function changeEscena(n){ escena = Math.max(1, escena + n); updateDisplays(); }
-function changePlano(n){ plano = Math.max(1, plano + n); updateDisplays(); }
-function changeToma(n){ toma = Math.max(1, toma + n); updateDisplays(); }
+function changeEscena(n) {
+  const nuevaEscena = Math.max(1, escena + n);
+  if (nuevaEscena !== escena) {
+    escena = nuevaEscena;
+    toma = 1; // Reinicia la toma
+  }
+  updateDisplays();
+}
+
+function changePlano(n) {
+  const nuevoPlano = Math.max(1, plano + n);
+  if (nuevoPlano !== plano) {
+    plano = nuevoPlano;
+    toma = 1; // Reinicia la toma
+  }
+  updateDisplays();
+}
+
+function changeToma(n) {
+  toma = Math.max(1, toma + n);
+  updateDisplays();
+}
+
 
 function updateDisplays(){
   document.getElementById("displayEscena").textContent = escena;
